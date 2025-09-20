@@ -1,0 +1,622 @@
+/* styles.css */
+
+/* Variables CSS para consistencia */
+:root {
+    --primary: #8a2be2;
+    --secondary: #ff6b6b;
+    --accent: #4ecdc4;
+    --background: #f9f9f9;
+    --text: #2d3436;
+    --card-bg: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+/* Estilos base para accesibilidad */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--background);
+    overflow-x: hidden;
+    transition: var(--transition);
+}
+
+/* Mejora de contraste para accesibilidad */
+@media (prefers-contrast: high) {
+    :root {
+        --text: #000000;
+        --background: #ffffff;
+    }
+}
+
+/* Soporte para modo oscuro */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #1a1a1a;
+        --text: #ffffff;
+        --card-bg: #2d2d2d;
+    }
+}
+
+/* Encabezado con navegación */
+header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 1rem;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin: 1.5rem 0 1rem;
+    color: var(--primary);
+}
+
+h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary);
+}
+
+/* Navegación accesible con foco visible */
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+nav li {
+    margin: 0.5rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+nav a:hover, 
+nav a:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+    outline: 2px solid white;
+}
+
+/* Contenedor principal */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* Secciones con tarjetas para mejor estructura */
+section {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+/* Estilos para acertijos */
+/* styles.css - Sección actualizada para acertijos cósmicos */
+
+/* ... (mantener todos los estilos anteriores) ... */
+
+/* Nueva sección de acertijos cósmicos */
+.cosmic-score {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.energy-bar {
+    width: 100%;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+}
+
+.energy-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00ff00, #00ff88);
+    width: 100%;
+    transition: width 0.5s ease;
+}
+
+.cosmic-riddle {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.cosmic-riddle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+}
+
+.riddle-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.difficulty {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+}
+
+.binary-code {
+    font-family: 'Courier New', monospace;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    letter-spacing: 2px;
+    font-size: 1.1rem;
+}
+
+.pattern-grid {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.pattern-cell {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.visual-puzzle {
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.puzzle-grid div {
+    font-size: 2rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.solution-interface {
+    margin-top: 1.5rem;
+}
+
+.answer-input, .symbol-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.answer-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.submit-answer {
+    background: linear-gradient(135deg, #4ecdc4, #44a08d);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.submit-answer:hover {
+    transform: translateY(-2px);
+}
+
+.hint-container {
+    margin-top: 1rem;
+}
+
+.hint-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.hint {
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #4ecdc4;
+}
+
+.result {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.result.success {
+    background: rgba(0, 255, 0, 0.2);
+    border: 2px solid #00ff00;
+}
+
+.result.failure {
+    background: rgba(255, 0, 0, 0.2);
+    border: 2px solid #ff0000;
+}
+
+.result.random {
+    background: linear-gradient(135deg, #8a2be2, #4ecdc4);
+    border: 2px solid #8a2be2;
+}
+
+.random-riddle-generator {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+#generateRiddle {
+    background: linear-gradient(135deg, #ff6b6b, #8a2be2);
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#generateRiddle:hover {
+    transform: scale(1.05);
+}
+
+/* Efectos de animación para los acertijos */
+@keyframes cosmicGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(78, 205, 196, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(78, 205, 196, 0.8); }
+}
+
+.cosmic-riddle {
+    animation: cosmicGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.pattern-cell, .puzzle-grid div {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Responsividad para acertijos */
+@media (max-width: 768px) {
+    .pattern-grid {
+        flex-wrap: wrap;
+    }
+    
+    .pattern-cell {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    .puzzle-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .solution-interface {
+        text-align: center;
+    }
+    
+    .submit-answer {
+        margin-right: 0;
+        margin-bottom: 1rem;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .cosmic-riddle {
+        padding: 1.5rem;
+    }
+    
+    .binary-code {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+    
+    .pattern-cell {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .puzzle-grid div {
+        font-size: 1.5rem;
+    }
+}
+
+/* Formulario con estilos accesibles */
+form {
+    display: grid;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+input, textarea, button {
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+    width: 100%;
+}
+
+input:focus, 
+textarea:focus, 
+button:focus {
+    outline: 3px solid var(--accent);
+    border-color: var(--primary);
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+button:hover {
+    background-color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.answer-btn {
+    background-color: var(--accent);
+    width: auto;
+    margin-top: 0.5rem;
+}
+
+/* Juego de memoria */
+.memory-game {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 1rem 0;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background-color: var(--primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.5rem;
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+}
+
+.memory-card.flipped {
+    background-color: var(--accent);
+    transform: rotateY(180deg);
+}
+
+/* Elementos que se mueven */
+.movable-element {
+    position: absolute;
+    background-color: var(--secondary);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+    z-index: 10;
+}
+
+/* Botones secretos */
+.secret-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    transition: var(--transition);
+}
+
+.secret-button:hover {
+    transform: rotate(360deg) scale(1.1);
+}
+
+/* Mensajes emergentes */
+.alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem 2rem;
+    background-color: var(--secondary);
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.alert.show {
+    opacity: 1;
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--primary);
+    color: white;
+    margin-top: 2rem;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    .memory-game {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    section {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .memory-game {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .secret-button {
+        bottom: 10px;
+        right: 10px;
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Animaciones y efectos especiales */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.shake {
+    animation: shake 0.5s ease;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.spin {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes colorChange {
+    0% { background-color: var(--primary); }
+    50% { background-color: var(--secondary); }
+    100% { background-color: var(--accent); }
+}
+
+.color-change {
+    animation: colorChange 5s infinite;
+}

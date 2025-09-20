@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acertijos Cósmicos - Sitio Random</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+</head>
+<body>
+    <header>
+        <h1>¡Laboratorio de Acertijos Cósmicos!</h1>
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="#inicio" tabindex="0">Inicio</a></li>
+                <li><a href="#acertijos" tabindex="0">Acertijos</a></li>
+                <li><a href="#formulario" tabindex="0">Formulario Loco</a></li>
+                <li><a href="#juego" tabindex="0">Juego de Memoria</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio">
+            <h2>¡Bienvenido al Departamento de Enigmas!</h2>
+            <p>Aquí los acertijos se comportan de formas inesperadas. ¡Prepárate para lo impredecible!</p>
+            <div class="color-change" style="padding: 1rem; border-radius: 8px; color: white; text-align: center; margin: 1rem 0;">
+                La realidad es relativa, los acertijos también
+            </div>
+            <button id="randomButton" aria-label="Presiona para una sorpresa aleatoria">¡Alterar la realidad!</button>
+        </section>
+
+        <section id="acertijos">
+            <h2>Acertijos Dimensionales</h2>
+            <div class="cosmic-score">
+                <span>Energía cósmica: </span>
+                <span id="cosmicEnergy">100</span>
+                <div class="energy-bar">
+                    <div class="energy-fill" id="energyFill"></div>
+                </div>
+            </div>
+
+            <!-- Acertijo 1: Código binario -->
+            <div class="cosmic-riddle" data-difficulty="5">
+                <div class="riddle-header">
+                    <h3>Enigma #001: El Lenguaje de las Máquinas</h3>
+                    <span class="difficulty">★★★☆☆</span>
+                </div>
+                <div class="binary-code">
+                    01001000 01101111 01101100 01100001 00100000 01101101 01110101 01101110 01100100 01101111
+                </div>
+                <p class="riddle-clue">Decodifica el mensaje oculto (pista: ASCII)</p>
+                
+                <div class="solution-interface">
+                    <input type="text" class="answer-input" placeholder="Escribe tu respuesta cósmica..." 
+                           aria-label="Respuesta al enigma">
+                    <button class="submit-answer" onclick="checkAnswer(1)">Verificar Resonancia</button>
+                    <div class="hint-container">
+                        <button class="hint-btn" onclick="revealHint(1)">Solicitar Pista Cuántica (-10 energía)</button>
+                        <p class="hint" hidden>La primera palabra comienza con H...</p>
+                    </div>
+                </div>
+                <div class="result" hidden></div>
+            </div>
+
+            <!-- Acertijo 2: Pattern recognition -->
+            <div class="cosmic-riddle" data-difficulty="7">
+                <div class="riddle-header">
+                    <h3>Enigma #002: Secuencia Multidimensional</h3>
+                    <span class="difficulty">★★★★☆</span>
+                </div>
+                <div class="pattern-grid">
+                    <div class="pattern-cell">2</div>
+                    <div class="pattern-cell">4</div>
+                    <div class="pattern-cell">8</div>
+                    <div class="pattern-cell">16</div>
+                    <div class="pattern-cell">?</div>
+                </div>
+                <p class="riddle-clue">¿Qué número completa la secuencia? (no es lo que parece)</p>
+                
+                <div class="solution-interface">
+                    <input type="number" class="answer-input" placeholder="Número cósmico..." 
+                           aria-label="Respuesta numérica">
+                    <button class="submit-answer" onclick="checkAnswer(2)">Verificar Coherencia Dimensional</button>
+                    <div class="hint-container">
+                        <button class="hint-btn" onclick="revealHint(2)">Solicitar Visión Cuántica (-15 energía)</button>
+                        <p class="hint" hidden>Piensa en términos de letras, no de números...</p>
+                    </div>
+                </div>
+                <div class="result" hidden></div>
+            </div>
+
+            <!-- Acertijo 3: Visual puzzle -->
+            <div class="cosmic-riddle" data-difficulty="9">
+                <div class="riddle-header">
+                    <h3>Enigma #003: El Ojo que Todo lo Ve</h3>
+                    <span class="difficulty">★★★★★</span>
+                </div>
+                <div class="visual-puzzle">
+                    <div class="puzzle-grid">
+                        <div>🔺</div>
+                        <div>◯</div>
+                        <div>■</div>
+                        <div>⭐</div>
+                        <div>?</div>
+                    </div>
+                </div>
+                <p class="riddle-clue">¿Qué símbolo falta? (observa los patrones ocultos)</p>
+                
+                <div class="solution-interface">
+                    <select class="symbol-select" aria-label="Selecciona el símbolo">
+                        <option value="">Elige un símbolo...</option>
+                        <option value="🔶">🔶</option>
+                        <option value="🔷">🔷</option>
+                        <option value="🌀">🌀</option>
+                        <option value="⚡">⚡</option>
+                    </select>
+                    <button class="submit-answer" onclick="checkAnswer(3)">Confirmar Elección Cósmica</button>
+                    <div class="hint-container">
+                        <button class="hint-btn" onclick="revealHint(3)">ActivAR Visión Tetradimensional (-20 energía)</button>
+                        <p class="hint" hidden>Cada símbolo representa un elemento diferente...</p>
+                    </div>
+                </div>
+                <div class="result" hidden></div>
+            </div>
+
+            <!-- Botón de acertijo aleatorio -->
+            <div class="random-riddle-generator">
+                <button id="generateRiddle" onclick="generateRandomRiddle()">
+                    🎲 Generar Enigma Aleatorio
+                </button>
+                <div id="randomRiddleContainer"></div>
+            </div>
+        </section>
+
+        <section id="formulario">
+            <h2>Formulario de Contacto Interdimensional</h2>
+            <form id="crazyForm">
+                <div>
+                    <label for="name">Nombre (obligatorio):</label>
+                    <input type="text" id="name" required aria-required="true">
+                </div>
+                <div>
+                    <label for="email">Email (pero no lo revisaremos):</label>
+                    <input type="email" id="email">
+                </div>
+                <div>
+                    <label for="color">Color favorito (elige cuidadosamente):</label>
+                    <input type="color" id="color" value="#ff0000">
+                </div>
+                <div>
+                    <label for="message">Mensaje (mínimo 10 caracteres):</label>
+                    <textarea id="message" rows="4" minlength="10" required aria-required="true"></textarea>
+                </div>
+                <button type="submit" aria-label="Enviar formulario">Transmitir Mensaje</button>
+            </form>
+        </section>
+
+        <section id="juego">
+            <h2>Juego de Memoria Cuántica</h2>
+            <p>Encuentra las parejas en este universo paralelo. ¡Las cartas podrían teletransportarse!</p>
+            <div class="memory-game" id="memoryGame">
+                <!-- Las cartas se generarán con JavaScript -->
+            </div>
+            <p id="gameStatus">Preparando campo cuántico...</p>
+        </section>
+    </main>
+
+    <button class="secret-button" id="secretButton" aria-label="Botón secreto">⚡</button>
+
+    <div class="alert" id="alert" role="alert" aria-live="polite"></div>
+
+    <footer>
+        <p>¡Departamento de Enigmas Cósmicos - Donde la lógica se encuentra con el caos! © 2023</p>
+    </footer>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
